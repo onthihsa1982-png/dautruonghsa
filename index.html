@@ -1,1 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Đấu Trường HSA - Chinh Phục 130+ Điểm</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f3f5f9; padding-bottom: 90px; }
+    .header-gradient { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+    .vip-btn { background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%); }
+    .duo-banner { background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); }
+    .card-shadow { box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05); }
+    .duo-node { box-shadow: 0 6px 0 #1d4ed8; transition: transform 0.1s; }
+    .duo-node:active { transform: translateY(4px); box-shadow: 0 2px 0 #1d4ed8; }
+    .trap-highlight { background-color: #fef08a; color: #854d0e; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-800 select-none">
 
+  <!-- 1. HEADER CHÍNH -->
+  <header class="header-gradient text-white rounded-b-3xl p-4 shadow-lg">
+    <div class="max-w-lg mx-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div id="header-avatar" class="w-14 h-14 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-3xl shadow-inner">
+              🦉
+            </div>
+            <span id="header-rank-badge" class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow">
+              HỌC ĐỒ
+            </span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-extrabold text-lg tracking-tight">ĐẤU TRƯỜNG HSA</h1>
+              <span id="vip-status-pill" class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">FREE</span>
+            </div>
+            <p class="text-xs text-indigo-100 mt-0.5">🔥 Chuỗi <b id="top-streak">0</b> ngày • <b id="top-xp">130</b> XP</p>
+          </div>
+        </div>
+
+        <button onclick="openModal('modal-vip')" class="vip-btn text-slate-900 font-extrabold text-xs px-3 py-2 rounded-2xl shadow-md flex flex-col items-center leading-tight active:scale-95 transition">
+          <span>👑 MỞ</span>
+          <span>KHÓA</span>
+          <span>VIP</span>
+        </button>
+      </div>
+
+      <!-- Bảng 4 chỉ số -->
+      <div class="grid grid-cols-4 gap-1 bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 mt-4 text-center">
+        <div>
+          <div class="text-[11px] text-indigo-100">Tước vị</div>
+          <div id="stat-title" class="font-bold text-xs mt-0.5">Học Đồ</div>
+        </div>
+        <div class="border-l border-white/15">
+          <div class="text-[11px] text-indigo-100">Chuỗi lửa</div>
+          <div class="font-bold text-xs mt-0.5">🔥 <span id="stat-streak">0</span> ngày</div>
+        </div>
+        <div class="border-l border-white/15">
+          <div class="text-[11px] text-indigo-100">Điểm tích lũy</div>
+          <div class="font-bold text-xs mt-0.5"><span id="stat-xp">130</span> đ</div>
+        </div>
+        <div class="border-l border-white/15">
+          <div class="text-[11px] text-indigo-100">Học hôm nay</div>
+          <div class="font-bold text-xs mt-0.5 text-amber-300"><span id="stat-mins">0</span>/120p</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="max-w-lg mx-auto px-4 mt-4 space-y-4">
+
+    <!-- 2. TIẾN ĐỘ CÀY ẢI & BỘ LỌC LỚP / MÔN -->
+    <section class="bg-white rounded-2xl p-3.5 card-shadow">
+      <div class="flex items-center justify-between text-xs font-bold mb-2">
+        <span>Tiến độ cày ải: <span id="stage-progress-text" class="text-indigo-600">3/100 ải</span></span>
+        <span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">🏆 Hạng: Bảng Vàng</span>
+      </div>
+      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+        <div id="stage-progress-bar" class="bg-emerald-500 h-full rounded-full transition-all" style="width: 3%"></div>
+      </div>
+    </section>
+
+    <!-- Bộ lọc Lớp -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+      <button onclick="selectGrade('12')" id="grade-12" class="grade-btn bg-white text-slate-700 font-bold text-xs px-4 py-2 rounded-full shadow-sm whitespace-nowrap">Lớp 12</button>
+      <button onclick="selectGrade('11')" id="grade-11" class="grade-btn bg-white text-slate-700 font-bold text-xs px-4 py-2 rounded-full shadow-sm whitespace-nowrap">Lớp 11</button>
+      <button onclick="selectGrade('10')" id="grade-10" class="grade-btn bg-white text-slate-700 font-bold text-xs px-4 py-2 rounded-full shadow-sm whitespace-nowrap">Lớp 10</button>
+      <button onclick="selectGrade('HSA')" id="grade-HSA" class="grade-btn bg-indigo-600 text-white font-bold text-xs px-4 py-2 rounded-full shadow-sm whitespace-nowrap">Tổng ôn HSA</button>
+    </div>
+
+    <!-- Bộ lọc Môn học (Mở cây Chuyên đề 4 tầng) -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+      <button onclick="openSubjectTree('Toán')" class="bg-indigo-600 text-white font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">📐 Toán</button>
+      <button onclick="openSubjectTree('Lý')" class="bg-white text-slate-700 font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">⚡ Lý</button>
+      <button onclick="openSubjectTree('Hóa')" class="bg-white text-slate-700 font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">🧪 Hóa</button>
+      <button onclick="openSubjectTree('Sinh')" class="bg-white text-slate-700 font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">🧬 Sinh</button>
+      <button onclick="openSubjectTree('Văn')" class="bg-white text-slate-700 font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">📚 Văn</button>
+      <button onclick="openSubjectTree('Sử')" class="bg-white text-slate-700 font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">🏛️ Sử</button>
+      <button onclick="openSubjectTree('Địa')" class="bg-white text-slate-700 font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">🌍 Địa</button>
+      <button onclick="openSubjectTree('Anh')" class="bg-white text-slate-700 font-bold text-xs px-3.5 py-2 rounded-full shadow-sm whitespace-nowrap">🎧 Anh</button>
+    </div>
+
+    <!-- 3. BANNER HỌC HSA TỪ ĐẦU & VÁ LỖ HỔNG (DUOLINGO) -->
+    <div onclick="openModal('modal-duolingo')" class="duo-banner text-white rounded-2xl p-4 shadow-md flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
+      <div>
+        <span class="bg-white/20 text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wide">🦉 Lộ trình Duolingo mất gốc</span>
+        <h2 class="font-extrabold text-base mt-1">Học HSA Từ Đầu & Vá Lỗ Hổng</h2>
+        <p class="text-xs text-blue-100 mt-0.5">Leo tháp từng chặng • Thẻ công thức • Camera AI chấm bài</p>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg font-bold">➔</div>
+    </div>
+
+    <!-- 4. LƯỚI 4 THẺ MÀU CHỨC NĂNG CHÍNH -->
+    <div class="grid grid-cols-2 gap-3">
+      <div onclick="document.getElementById('section-100-ai').scrollIntoView({behavior:'smooth'})" class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl p-4 shadow-md cursor-pointer">
+        <div class="text-2xl mb-2">🗺️</div>
+        <h3 class="font-extrabold text-sm">Bản đồ 100 ải</h3>
+        <p class="text-[11px] text-blue-100 mt-0.5">500 dạng gốc các môn</p>
+      </div>
+
+      <div onclick="openExamRoom()" class="bg-gradient-to-br from-purple-600 to-violet-700 text-white rounded-2xl p-4 shadow-md cursor-pointer">
+        <div class="text-2xl mb-2">🎯</div>
+        <h3 class="font-extrabold text-sm">Luyện đề thi thử 🔒</h3>
+        <p class="text-[11px] text-purple-100 mt-0.5">Chuẩn cấu trúc ĐHQGHN</p>
+      </div>
+
+      <div onclick="openErrorSummary()" class="bg-gradient-to-br from-red-500 to-rose-600 text-white rounded-2xl p-4 shadow-md cursor-pointer">
+        <div class="text-2xl mb-2">⚠️</div>
+        <h3 class="font-extrabold text-sm">Sổ tay câu sai</h3>
+        <p class="text-[11px] text-red-100 mt-0.5">Đang có <span id="error-count">1</span> câu cần ôn</p>
+      </div>
+
+      <div onclick="openTopTraps()" class="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-4 shadow-md cursor-pointer">
+        <div class="text-2xl mb-2">💣</div>
+        <h3 class="font-extrabold text-sm">Top 50 câu bẫy 🔒</h3>
+        <p class="text-[11px] text-amber-100 mt-0.5">Từ khóa dễ mất điểm</p>
+      </div>
+    </div>
+
+    <!-- 5. KHUNG PHONG HẦU TƯỚC & TRANG BỊ -->
+    <section class="bg-amber-50/90 border-2 border-amber-300 rounded-3xl p-4 card-shadow">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-extrabold text-sm text-amber-900">⚔️ Phong Hầu Tước & Trang Bị</h3>
+        <button onclick="addStudyMinutes(30)" class="bg-amber-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow active:scale-95">
+          +30p Học (Test)
+        </button>
+      </div>
+
+      <div class="flex justify-between text-[11px] font-bold text-amber-800 mb-1">
+        <span>🔥 Mục tiêu 2h/ngày: <b id="armor-mins">0</b>/120 phút</span>
+        <span>Cần 3 ngày ➔ Nam Tước</span>
+      </div>
+      <div class="w-full bg-amber-200/70 h-2 rounded-full overflow-hidden mb-3">
+        <div id="armor-bar" class="bg-amber-600 h-full rounded-full transition-all" style="width: 0%"></div>
+
+        
